@@ -5,7 +5,7 @@ const playername = "hiir";
 console.log(playername)
 
 let playerX = 2
-let playerY = 0
+let playerY = 5
 
 console.log(playername + " asukoht on x=" + playerX + " y=" + playerY)
 
@@ -26,6 +26,15 @@ for (let y = 0; y< map.length; y++) {
         let tile = row[x];
         const cell = document.createElement("div");
         cell.className = "cell";
+        if (tile === "#") {
+            cell.classList.add("wall")
+        }
+        if (tile === "T") {
+            cell.textContent = "🧀"
+        }
+        if (x === playerX && y === playerY){
+            cell.textContent = "🐁"
+        }
         board.appendChild(cell);
     }
 }
